@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}facturando{% endblock %}</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}" />
+    <link rel="stylesheet" href="landing.css">
+    <!--<link rel="stylesheet" href="{% static 'css/crear-canje.css' %}" />-->
+    <link
+        rel="icon"
+        href="{% static 'img/logo-facturando.png' %}"
+        type="image/png"
+    />
+    {% block extra_css %}{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300..900&display=swap"
+        rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    </script>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+        <div class="hamburger" id="hamburger-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="logo-container">
+            <a href="/">
+                <img src="{% static 'img/logooo.png' %}" alt="Facturando" class="logo" />
+            </a>
+        </div>
+
+        <div class="nav-menu" id="nav-menu">
+            <div class="nav-links left-group">
+                <a href="/">Canjes</a>
+                </div>
+
+            <div class="nav-links session-group" id="session-links">
+                <div id="admin-link-container"></div>
+                <a href="/usuarios/login/" id="login-link">Iniciá Sesión</a>
+            </div>
+        </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero-section">
+            <!--<video class="video-bg" autoplay muted loop playsinline poster="ruta-a-una-foto-si-el-video-falla.jpg">
+            <source src="https://videos.pexels.com/video-files/2620043/2620043-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>-->
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+
+            <span>Más de 100 años haciendo cosas ricas</span>
+            <h1>El sabor de lo artesanal,<br> ahora recompensado.</h1>
+            <p>Disfruta de nuestros productos horneados cada mañana y acumula puntos 
+                para canjear por descuentos exclusivos y promociones dulces.
+            </p>
+        </div>
+        </section>
+        <section class="steps-section">
+            <h2 class="section-title">¿Cómo funciona?</h2>
+            
+            <div class="stepper-container">
+                <div class="step-item">
+                    <div class="step-circle">1</div>
+                    <h3>Compra</h3>
+                    <p>"Disfruta de tus productos favoritos."</p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-circle">2</div>
+                    <h3>Suma</h3>
+                    <p>"Suma puntos con cada compra."</p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-circle">3</div>
+                    <h3>Canjea</h3>
+                    <p>"Canjea tus productos por promociones increibles."</p>
+                </div>
+            </div>
+        </section>
+        <section class="productos-section">
+            <h2>Nuestros Productos</h2>
+            <article>
+                <div class="producto-image panaderia-image">
+                </div>
+                <div class="producto-text">
+                    <h3>PANADERÍA</h3>
+                    <div class="prod-list">
+                    <ul>
+                        <li>Pan de salvado</li>
+                        <li>Pan criollo</li>
+                        <li>Pan de campo</li>
+                        <li>Pan de lomo</li>
+                    </ul>
+                    <ul>
+                        <li>Pan rústico</li>
+                        <li>Pan para hamburguesa</li>
+                        <li>Pan para pancho</li>
+                        <li>Pan rallado</li>
+                    </ul>
+                    </div>
+                </div>
+            </article>
+            <article>
+                <div class="producto-text">
+                    <h3>PASTELERIA</h3>
+                    <div class="prod-list">
+                    <ul>
+                        <li>Pan de salvado</li>
+                        <li>Pan criollo</li>
+                        <li>Pan de campo</li>
+                        <li>Pan de lomo</li>
+                    </ul>
+                    <ul>
+                        <li>Pan rústico</li>
+                        <li>Pan para hamburguesa</li>
+                        <li>Pan para pancho</li>
+                        <li>Pan rallado</li>
+                    </ul>
+                    </div>
+                </div>
+                <div class="producto-image pasteleria-image">
+                </div>
+            </article>
+            <article>
+                <div class="producto-image salados-image">
+                </div>
+                <div class="producto-text">
+                    <h3>SALADOS</h3>
+                    <div class="prod-list">
+                    <ul>
+                        <li>Pan de salvado</li>
+                        <li>Pan criollo</li>
+                        <li>Pan de campo</li>
+                        <li>Pan de lomo</li>
+                    </ul>
+                    <ul>
+                        <li>Pan rústico</li>
+                        <li>Pan para hamburguesa</li>
+                        <li>Pan para pancho</li>
+                        <li>Pan rallado</li>
+                    </ul>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <section>
+
+        </section>
+    </main>
+    <footer>
+        <div id="contacto" style="width: 50%">
+            <img src="{% static 'img/logooo.png' %}" alt="" class="logo" />
+            <p>+54 3472 111111</p>
+            <p>facturando@gmail.com</p>
+            <div id="social-link">
+                <a href="https://facebook.com" target="_blank"
+                    ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://twitter.com" target="_blank"
+                    ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="https://instagram.com" target="_blank"
+                    ><i class="fab fa-instagram"></i
+                ></a>
+            </div>
+            <small>© 2025 - Facturando</small>
+        </div>
+        <div id="ubicacion">
+            <p>Acercate a nuestra sucursal:</p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.814169578581!2d-62.10957072501103!3d-32.690986773699706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95c97f3c5c4a580f%3A0xe945016a21a03816!2sAvellaneda%20%26%20Tucum%C3%A1n%2C%20X2580%20Marcos%20Ju%C3%A1rez%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1756339820084!5m2!1ses!2sar"
+                width="400"
+                height="400"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+        </div>
+    </footer>
+</body>
+</html>

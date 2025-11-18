@@ -1,0 +1,291 @@
+:root {
+    --nav-bg-color: linear-gradient(to bottom, #df8e48, #C35E07);
+    --color-primary: #e87007;   /* Tono dorado/pan */
+    --color-secundary: #d4a373;
+    --color-accent: #faedcd;    /* Tono crema */
+    --color-dark: #282626;      /* Negro suave */
+    --color-white: #ffffff;
+    --font-heading: 'Playfair Display', serif; /* Fuente elegante */
+    --font-body: 'Lato', sans-serif;           /* Fuente legible */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: rgba(20, 52, 75, 1); /* <- el alfa controla cuánto se ve la imagen */
+    background-image: url("../img/BG-Panaderia-op-35.jpg");
+    background-size: auto; /* o el tamaño que quieras para la "baldosa" */
+    background-position: top left;
+    background-repeat: repeat;
+    background-blend-mode: multiply; /* probá también multiply o soft-light */
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--nav-bg-color);
+    color: #f2f2f2;
+    text-align: center;
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px 50px 0px 0px;
+    width: 95%;
+    margin: auto;
+    box-shadow: 0px -4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+
+
+
+
+/* --- ESTILOS GENERALES (DESKTOP) --- */
+nav {
+    width: 95%;
+    height: 80px;
+    background: var(--nav-bg-color); /* Asegúrate de tener esta variable definida */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px auto;
+    padding: 0 36px;
+    border-radius: 50px;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+/* El contenedor del menú que agrupa izquierda y derecha */
+.nav-menu {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+/* Logo centrado absolutamente en Desktop */
+.logo-container {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 101; /* Por encima de los links */
+}
+
+.logo {
+    width: 128px;
+    cursor: pointer;
+    display: block; /* Fix para imágenes */
+}
+
+.nav-links {
+    display: flex;
+    gap: 44px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-family: "Merienda", cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    transition: opacity 0.3s ease;
+    white-space: nowrap; /* Evita que el texto se parta */
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+/* Ocultar hamburguesa en Desktop */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 102;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+        /* En móvil quitamos la altura fija para que pueda crecer al abrir el menú */
+        height: 70px; 
+        align-items: flex-start; /* Alinear items arriba */
+        overflow: hidden; /* Ocultar menú cerrado */
+    }
+
+    /* Clase activa para cuando se abre el menú */
+    nav.active {
+        height: auto; /* Crece según el contenido */
+        padding-bottom: 20px;
+        border-radius: 25px; /* Radio un poco menor al expandir */
+        flex-direction: column;
+    }
+
+    .logo-container {
+        position: static; /* Ya no es absoluto en móvil */
+        transform: none;
+        margin-top: 10px; /* Ajuste visual */
+        order: 1; /* El logo va primero */
+        margin-bottom: 20px;
+    }
+    
+    .logo {
+        width: 100px; /* Logo un poco más chico en móvil */
+    }
+
+    .hamburger {
+        display: flex;
+        position: absolute;
+        right: 20px;
+        top: 25px;
+        order: 0;
+    }
+
+    /* Transformar el botón hamburguesa en una X cuando está activo */
+    nav.active .hamburger span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    nav.active .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+    nav.active .hamburger span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* El contenedor del menú */
+    .nav-menu {
+        flex-direction: column;
+        gap: 20px;
+        opacity: 0; /* Oculto por defecto */
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        order: 2; /* Va debajo del logo */
+        margin-top: 10px;
+    }
+
+    nav.active .nav-menu {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Ajustes específicos para los grupos */
+    .left-group, .session-group {
+        justify-content: center;
+    }
+}
+
+#contacto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+#social-link {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    
+    a {
+    color: white;
+    font-size: 2rem;
+    border: 2px solid white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    height: 60px;
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.5s;
+
+    &:hover{
+        color: #df8e48;
+        border-color: #df8e48;
+        background-color: white;
+    }
+    }
+}
+
+#ubicacion{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 400px;
+
+    p{
+        width: 400px;
+        font-weight: bold;
+    }
+}
+
+iframe{
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .nav-links *{
+    font-size: 1rem;
+  }
+
+  footer{
+    flex-direction: column;
+  }
+  #ubicacion{
+    width: 100%;
+    height: 400px;
+  }
+}
+
+
+
+
+

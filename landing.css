@@ -1,0 +1,246 @@
+:root {
+    --nav-bg-color: linear-gradient(to bottom, #df8e48, #C35E07);
+    --color-primary: #e87007;   /* Tono dorado/pan */
+    --color-secundary:#faedcd; 
+    --color-accent: #d4a373;    /* Tono crema */
+    --color-dark: #282626;      /* Negro suave */
+    --color-white: #ffffff;
+    --font-heading: 'Playfair Display', serif; /* Fuente elegante */
+    --font-body: 'Lato', sans-serif;           /* Fuente legible */
+}
+
+.hero-section{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+    height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1920&auto=format&fit=crop');
+    background-position: center;
+    background-size: cover;
+    padding: 0 20px;
+}
+
+.hero-section .hero-overlay{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0,0,0.6);
+    z-index: 0;
+}
+
+.hero-section .hero-text{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-self: center;
+    z-index: 1;
+    gap: 10px;
+}
+
+.hero-section .hero-text span{
+    color: #d4a373;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 1.6rem;
+}
+
+.hero-section .hero-text h1{
+    color: #e87007;
+    font-family:'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 7rem;
+}
+
+.hero-section .hero-text p{
+    color: #faedcd;
+    font-family:'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 2rem;
+    padding-left: 150px;
+    padding-right: 150px;
+}
+
+.steps-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: transparent
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+}
+
+.stepper-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative; /* Necesario para que las líneas se posicionen bien */
+}
+
+.step-item {
+    flex: 1; /* Cada paso ocupa el mismo espacio */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- EL CÍRCULO CON EL NÚMERO --- */
+.step-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-secundary); /* Color crema */
+    border: 2px solid var(--color-primary); /* Borde dorado */
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-radius: 50%; /* Lo hace redondo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    z-index: 2; /* Para que quede ENCIMA de la línea */
+    position: relative; /* Necesario para el z-index */
+    transition: transform 0.3s ease;
+}
+
+.step-item:hover .step-circle {
+    background-color: var(--color-primary);
+    color: #fff;
+    transform: scale(1.1); /* Efecto al pasar el mouse */
+}
+
+/* --- LA LÍNEA HORIZONTAL (----) --- */
+/* Usamos ::after para dibujar la línea a la derecha de cada círculo */
+.step-item::after {
+    content: '';
+    position: absolute;
+    top: 30px; /* Mitad de la altura del círculo (60px / 2) */
+    left: 50%; /* Empieza desde el centro del ítem actual */
+    width: 100%; /* Se estira hasta el siguiente ítem */
+    height: 2px; /* Grosor de la línea */
+    background-color: #e0e0e0; /* Color gris suave */
+    z-index: 1; /* Detrás del círculo */
+}
+
+/* --- QUITAR LA LÍNEA DEL ÚLTIMO PASO --- */
+/* El último paso no debe tener línea hacia la derecha porque no hay nada más */
+.step-item:last-child::after {
+    content: none;
+}
+
+/* --- TEXTOS --- */
+.step-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: var(--color-dark);
+}
+
+.step-item p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 768px) {
+    .stepper-container {
+        flex-direction: column; /* En móvil los ponemos uno abajo del otro */
+        gap: 30px;
+    }
+    
+    /* En móvil la línea debe ser vertical o desaparecer */
+    .step-item::after {
+        content: none; /* Quitamos la línea horizontal en celulares */
+    }
+}
+
+.productos-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: top;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.productos-section article{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 100px;
+    padding: 50px;
+}
+
+.productos-section article div{
+    width: 400px;
+}
+
+.productos-section .producto-image{
+    background-position: center;
+    background-size: cover;
+    width: 500px;
+    height: 300px;
+}
+
+.panaderia-image{
+    background-image: url("https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+}
+
+.pasteleria-image{
+    background-image: url("https://images.unsplash.com/photo-1568827999250-3f6afff96e66?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+}
+
+.salados-image{
+    background-image: url("https://images.unsplash.com/photo-1679310249395-ae267ae0d273?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+}
+
+.productos-section h2{
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+}
+
+.productos-section .producto-text h3{
+    font-size: 3rem;
+    color: var(--color-secundary);
+    margin-bottom: 30px;
+}
+
+.prod-list{
+    display: flex;
+    gap: 20px;
+}
+
+.prod-list ul{
+    color: var(--color-white);
+    list-style: none
+}
+
+.prod-list ul li{
+    font-size: 1rem;
+    position: relative;
+    padding-left: 30px; /* Espacio para el icono */
+    margin-bottom: 30px; /* Espacio entre elementos */
+}
+
+.prod-list ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0; /* Ajuste fino vertical */
+  width: 24px;  /* Ancho deseado del icono */
+  height: 24px; /* Alto deseado del icono */
+  background-image: url("baguette.svg"); /* Ruta a tu archivo SVG */
+  background-size: contain; /* Asegura que el icono quepa en el cuadro */
+  background-repeat: no-repeat;
+}
